@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product Filter Gallery</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, sans-serif;
+}
+
+body{
+background:#f3f4f6;
+padding:40px;
+text-align:center;
+}
+
+h1{
+margin-bottom:25px;
+}
+
+/* Filter Buttons */
+
+.filter-buttons{
+margin-bottom:30px;
+}
+
+.filter-buttons button{
+padding:8px 15px;
+margin:5px;
+border:none;
+background:#2563eb;
+color:white;
+border-radius:5px;
+cursor:pointer;
+}
+
+.filter-buttons button:hover{
+background:#1e4fd6;
+}
+
+/* Product Grid */
+
+.products{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:20px;
+max-width:900px;
+margin:auto;
+}
+
+.product{
+background:white;
+padding:15px;
+border-radius:8px;
+box-shadow:0 4px 10px rgba(0,0,0,0.1);
+transition:0.3s;
+}
+
+.product:hover{
+transform:translateY(-5px);
+}
+
+.product img{
+width:100%;
+height:150px;
+object-fit:cover;
+border-radius:6px;
+margin-bottom:10px;
+}
+
+.hidden{
+display:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>Product Gallery</h1>
+
+<div class="filter-buttons">
+
+<button onclick="filterProducts('all')">All</button>
+<button onclick="filterProducts('electronics')">Electronics</button>
+<button onclick="filterProducts('fashion')">Fashion</button>
+<button onclick="filterProducts('shoes')">Shoes</button>
+
+</div>
+
+<div class="products">
+
+<div class="product electronics">
+<img src="https://picsum.photos/300/200?1">
+<h4>Smartphone</h4>
+<p>$499</p>
+</div>
+
+<div class="product fashion">
+<img src="https://picsum.photos/300/200?2">
+<h4>Jacket</h4>
+<p>$79</p>
+</div>
+
+<div class="product shoes">
+<img src="https://picsum.photos/300/200?3">
+<h4>Running Shoes</h4>
+<p>$120</p>
+</div>
+
+<div class="product electronics">
+<img src="https://picsum.photos/300/200?4">
+<h4>Laptop</h4>
+<p>$899</p>
+</div>
+
+<div class="product fashion">
+<img src="https://picsum.photos/300/200?5">
+<h4>T-Shirt</h4>
+<p>$25</p>
+</div>
+
+<div class="product shoes">
+<img src="https://picsum.photos/300/200?6">
+<h4>Sneakers</h4>
+<p>$95</p>
+</div>
+
+</div>
+
+<script>
+
+function filterProducts(category){
+
+const products=document.querySelectorAll(".product");
+
+products.forEach(product=>{
+
+if(category==="all"){
+product.classList.remove("hidden");
+}
+else if(product.classList.contains(category)){
+product.classList.remove("hidden");
+}
+else{
+product.classList.add("hidden");
+}
+
+});
+
+}
+
+</script>
+
+</body>
+</html>
